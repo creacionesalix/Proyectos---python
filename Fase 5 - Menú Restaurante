@@ -1,0 +1,56 @@
+#Nombre: Mariangeles Jaramillo Campillo
+#Grupo: 2204
+#Programa:Fundamentos de programacion
+#Centro: UNAD - Florencia, Caquetá
+
+
+#Menu del restaurante
+#Formato: [Nombre del producto, Categoría, Precio base] 
+
+
+
+#Aplicar descuento del 15%
+categoria_objetivo = "Comida Rapida"
+umbral = 10000
+descuento = 0.15
+
+
+#Precio final del producto
+def calcular_precio_final(precio_base, categoria):
+   if categoria == categoria_objetivo and precio_base > umbral:
+       precio_final = precio_base * (1 - descuento)
+       return precio_final
+   else:
+       return precio_base 
+
+
+
+#Matriz con productos del restaurante
+menu = [
+    ["Hamburguesa", "Comida Rapida", 20000],
+    ["Perro Caliente", "Comida Rapida", 15000],
+    ["Pizza", "Comida Rapida", 25000],
+    ["Salchipapa", "Comida Rapida", 10000],
+    ["Sandwich", "Comida Rapida", 12000],
+    ["Gaseosa", "Bebidas", 5000],
+]
+
+
+
+#Mostrar el nombre del producto, su precio base y el precio final
+print("                 MENU DEL RESTAURANTE                        ")
+print("*************************************************************")
+
+for producto in menu:
+    nombre = producto[0]
+    categoria = producto[1]
+    precio_base = producto[2]
+
+    #Calcular el precio final
+    precio_final = calcular_precio_final(precio_base, categoria)
+
+    #Mostrar el nombre del producto, su precio base y el precio final.
+    print("Producto: ", nombre)
+    print("Precio base: $", precio_base)
+    print( "Precio final: $", precio_final)
+    print("*************************************************************")
